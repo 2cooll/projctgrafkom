@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Kurva Parametrik (Modular)</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Panel Kontrol di Sisi Kiri */
+        #sidebar {
+            width: 320px;
+            background-color: #111;
+            padding: 20px;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        h2 { 
+            margin-top: 0; 
+            font-size: 1.2rem; 
+            color: #fff; 
+            border-bottom: 1px solid #333; 
+            padding-bottom: 10px; 
+        }
+
+        .form-group { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 5px; 
+        }
+
+        label { 
+            font-size: 0.9rem; 
+            color: #aaa; 
+        }
+        
+        select, input {
+            background-color: #222; 
+            color: #00ffff; 
+            border: 1px solid #444;
+            padding: 8px; 
+            border-radius: 4px; 
+            outline: none; 
+            font-family: monospace;
+        }
+
+        select:focus, input:focus { 
+            border-color: #00ffff; 
+        }
+        
+        button {
+            background-color: #00ffff; 
+            color: #000; 
+            border: none; 
+            padding: 10px;
+            font-weight: bold; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin-top: 10px; 
+            transition: 0.2s;
+        }
+
+        button:hover { 
+            background-color: #00cccc; 
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.4); 
+        }
+
+        .instructions { 
+            font-size: 0.8rem; 
+            color: #888; 
+            margin-top: auto; 
+            padding-top: 15px; 
+            border-top: 1px dashed #333; 
+        }
+
+        /* Area Grafik Canvas di Sisi Kanan */
+        #main-content {
+            flex-grow: 1; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            position: relative;
+        }
+
+        canvas {
+            background-color: #0a0a0a; 
+            border: 1px solid #222; 
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+            cursor: grab;
+        }
+
+        canvas:active { 
+            cursor: grabbing; 
+        }
+
+        .hidden { 
+            display: none !important; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <h2>Parameter Kurva</h2>
+        <div class="form-group">
+            <label for="kurvaSelect">Pilih Kurva:</label>
+            <select id="kurvaSelect" onchange="updateForm()">
+                <option value="lingkaran">Lingkaran</option>
+                <option value="elips">Elips</option>
+                <option value="parabola">Parabola</option>
+                <option value="hiperbola">Hiperbola</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label id="labelX">Titik Pusat X (xc):</label>
+            <input type="number" id="inputX" value="0">
+        </div>
+        <div class="form-group">
+            <label id="labelY">Titik Pusat Y (yc):</label>
+            <input type="number" id="inputY" value="0">
+        </div>
+
+        <div class="form-group" id="groupR">
+            <label>Jari-jari (r):</label>
+            <input type="number" id="inputR" value="100">
+        </div>
+
+        <div class="form-group hidden" id="groupA">
+            <label id="labelA">Nilai a:</label>
+            <input type="number" id="inputA" value="150">
+        </div>
+        <div class="form-group hidden" id="groupB">
+            <label>Nilai b:</label>
+            <input type="number" id="inputB" value="80">
+        </div>
+
+        <button onclick="resetView()">Reset View (Zoom & Pan)</button>
+        <button onclick="renderSelectedCurve()">Render Kurva</button>
+
+        <div class="instructions">
+            <strong>Kontrol Canvas:</strong><br>
+            • Scroll Mouse: Zoom In / Out<br>
+            • Klik Kiri & Geser: Geser Layar
+        </div>
+    </div>
+
+    <div id="main-content">
+        <canvas id="canvasKurva" width="800" height="600"></canvas>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+
+</body>
+</html>
